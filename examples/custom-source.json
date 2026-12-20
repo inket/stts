@@ -1,0 +1,46 @@
+{
+  "_source": {
+    "name": "stts example source"
+  },
+  "statuspage": [
+    {
+      "name": "GitHub",
+      "url": "https://www.githubstatus.com",
+      "id": "kctbh9vrtdwd"
+    }
+  ],
+  "incidentio": [
+    {
+      "name": "Linear",
+      "url": "https://linearstatus.com"
+    }
+  ],
+  "services": [
+    {
+      "version": 1,
+      "id": "FB677DA2-E878-4944-9DE1-B54ABCC163C9",
+      "name": "Example.com",
+      "url": "https://example.com",
+      "rules": [
+        { "type": "status", "codes": ["200"] },
+        { "type": "contains", "text": "Example Domain" },
+        { "type": "response_time", "max_ms": 2000 }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "DD764CBB-3F5C-423A-852B-E63C1ED93FDF",
+      "name": "GitHub API (authenticated)",
+      "url": "https://api.github.com/user",
+      "request": {
+        "headers": [
+          { "name": "Accept", "value": "application/vnd.github+json" },
+          { "name": "Authorization", "secret": true }
+        ]
+      },
+      "rules": [
+        { "type": "status", "codes": ["200"] }
+      ]
+    }
+  ]
+}
